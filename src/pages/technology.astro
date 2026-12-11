@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import LatticeArt from '../components/LatticeArt.astro';
+
+const layers = [
+  { name: 'Projects', body: 'Parts, assemblies and whole machines, delivered with their evidence.' },
+  { name: 'Domain agents', body: 'Specialist agents for propulsion, heat exchange, structures, airframes and electronics.' },
+  { name: 'Validated solvers', body: 'Structures, heat, flow and electronics, run at full precision to sign off every result.' },
+  { name: 'ACES engineering model', body: 'Turns a brief into a plan, then into geometry built from the physics of the problem.' },
+  { name: 'ACES geometry kernel', body: 'Our own field-based kernel, written in C, for lattices, channels and dense internal detail.', core: true },
+];
+
+const log = [
+  { when: 'Dec 2026', what: 'Carbon Project relaunches with ACES Design and ACES Make.' },
+  { when: 'Dec 2026', what: 'MP-X airframe and engine taken through design and simulation as an ACES design study.', href: '/case-studies/mp-x/' },
+  { when: 'Nov 2026', what: 'Gyroid heat-exchange cells characterised in validated flow simulation for lattice-cooled parts.' },
+  { when: 'In development', what: 'A GPU-optimised version of the ACES geometry kernel.' },
+];
+---
+<Base title="Technology" description="The ACES stack: our own geometry kernel, an engineering model that turns a brief into geometry, and validated solvers that sign off every result.">
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <p class="lbl">Technology</p>
+        <h1>The ACES stack.</h1>
+        <p class="lede">ACES is built in layers, from the kernel that makes the geometry to the projects we deliver. Each layer is ours to tune, so we can push the geometry and the physics further together.</p>
+      </div>
+      <ol class="stack" aria-label="ACES technology stack, top to bottom">
+        {layers.map((l) => (<li class={l.core ? 'core' : ''}><h2 class="h3">{l.name}</h2><p>{l.body}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="wrap split">
+      <div>
+        <p class="lbl">The kernel</p>
+        <h2>Geometry that conventional CAD can't describe.</h2>
+        <p>ACES makes geometry on its own kernel, written in C. It began from LEAP 71's open-source PicoGK, whose radical geometry showed what computational engineering can produce. We have built on that base so it covers a broader range of manufactured components, with deeper engineering behind each one.</p>
+        <p>Field-based geometry handles lattices, conformal cooling channels and dense internal detail that only additive manufacturing can make. Exact solids come from Open CASCADE Technology for parts that are machined and toleranced. A GPU-optimised version of the kernel is in development.</p>
+        <p class="sub small">PicoGK is open-source software from LEAP 71, used under the Apache 2.0 licence.</p>
+      </div>
+      <div class="art"><LatticeArt /></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="lbl">Gallery</p>
+      <h2>Made in ACES.</h2>
+      <div class="gal">
+        <figure class="fig"><img src="/img/uav-mp-x-sf3.jpg" alt="Render of the MP-X unmanned aircraft from three-quarter front" loading="lazy" width="1600" height="1067" /><figcaption>MP-X airframe, design study</figcaption></figure>
+        <figure class="fig"><img src="/img/uav-mp-x-sf4.jpg" alt="Render of the MP-X unmanned aircraft from the rear" loading="lazy" width="1600" height="1067" /><figcaption>MP-X airframe, rear view</figcaption></figure>
+        <figure class="fig"><img src="/img/mpx-structure.jpg" alt="Render of the MP-X internal structure" loading="lazy" width="1600" height="1067" /><figcaption>MP-X internal structure</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band panel">
+    <div class="wrap">
+      <p class="lbl">Progress</p>
+      <h2>What we've done lately.</h2>
+      <ol class="log">
+        {log.map((e) => (<li><span class="when">{e.when}</span><p>{e.href ? <a class="lk" href={e.href}>{e.what}</a> : e.what}</p></li>))}
+      </ol>
+    </div>
+  </section>
+</Base>
+<style>
+  .stack { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .stack li { border: 1px solid var(--fibre); padding: .9rem 1.1rem; }
+  .stack li h2 { margin: 0 0 .25rem; }
+  .stack li p { margin: 0; color: var(--fg2); }
+  .stack li.core { border-color: var(--molten); box-shadow: inset 4px 0 0 var(--molten); }
+  .art { display: grid; place-items: center; }
+  .gal { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-block-start: 1.5rem; }
+  .gal .fig { aspect-ratio: 3/2; }
+  .log { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .8rem; }
+  .log li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; border-top: 1px solid var(--fibre); padding-top: .8rem; }
+  .log p { margin: 0; }
+  .when { font-family: var(--mono); font-size: .85rem; }
+</style>
