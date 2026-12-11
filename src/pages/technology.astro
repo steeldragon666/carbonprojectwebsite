@@ -6,7 +6,7 @@ const layers = [
   { name: 'Projects', body: 'Parts, assemblies and whole machines, delivered with their evidence.' },
   { name: 'Domain agents', body: 'Specialist agents for propulsion, heat exchange, structures, airframes and electronics.' },
   { name: 'Validated solvers', body: 'Structures, heat, flow and electronics, run at full precision to sign off every result.' },
-  { name: 'ACES engineering model', body: 'Turns a brief into a plan, then into geometry built from the physics of the problem.' },
+  { name: 'ACES computational engineering model', body: 'Engineering knowledge written as algorithms. It turns a brief into a plan, then computes the geometry from the physics.' },
   { name: 'ACES geometry kernel', body: 'Our own field-based kernel, written in C, for lattices, channels and dense internal detail.', core: true },
 ];
 
@@ -17,13 +17,13 @@ const log = [
   { when: 'In development', what: 'A GPU-optimised version of the ACES geometry kernel.' },
 ];
 ---
-<Base title="Technology" description="The ACES stack: our own geometry kernel, an engineering model that turns a brief into geometry, and validated solvers that sign off every result.">
+<Base title="Technology" description="ACES is a computational engineering model. It computes parts from physics with its own geometry kernel and validated solvers, so the same brief gives the same result.">
   <section class="band">
     <div class="wrap split">
       <div>
         <p class="lbl">Technology</p>
         <h1>The ACES stack.</h1>
-        <p class="lede">ACES is built in layers, from the kernel that makes the geometry to the projects we deliver. Each layer is ours to tune, so we can push the geometry and the physics further together.</p>
+        <p class="lede">ACES is a computational engineering model. It holds the way engineers design a whole class of objects as algorithms, physics and manufacturing rules, then computes the part you need. It is built in layers, from the kernel that makes the geometry to the projects we deliver.</p>
       </div>
       <ol class="stack" aria-label="ACES technology stack, top to bottom">
         {layers.map((l) => (<li class={l.core ? 'core' : ''}><h2 class="h3">{l.name}</h2><p>{l.body}</p></li>))}
@@ -31,12 +31,26 @@ const log = [
     </div>
   </section>
 
+  <section class="band panel">
+    <div class="wrap">
+      <p class="lbl">Not a language model</p>
+      <h2>Computed, not predicted.</h2>
+      <p class="lede">A language model writes the most likely next word, so it can sound right and still be wrong. ACES works the answer out. Every shape follows from equations, and every result is checked by physics solvers rather than judged on how plausible it reads.</p>
+      <div class="caps">
+        <div><span class="dot"></span><h3>Deterministic</h3><p>The same brief gives the same part, every time. Nothing is sampled or guessed.</p></div>
+        <div><span class="dot"></span><h3>Grounded in physics</h3><p>Geometry comes from the governing equations, and validated solvers sign off each result.</p></div>
+        <div><span class="dot"></span><h3>Traceable</h3><p>Every decision is recorded with the maths behind it, ready for review and certification.</p></div>
+      </div>
+      <p class="sub">Language models still have a place. They read a plain-language brief and help draft the plan. The engineering itself is mathematics.</p>
+    </div>
+  </section>
+
   <section class="band light">
     <div class="wrap split">
       <div>
         <p class="lbl">The kernel</p>
-        <h2>Geometry that conventional CAD can't describe.</h2>
-        <p>ACES makes geometry on its own kernel, written in C. It began from LEAP 71's open-source PicoGK, whose radical geometry showed what computational engineering can produce. We have built on that base so it covers a broader range of manufactured components, with deeper engineering behind each one.</p>
+        <h2>Built on open source. The engineering on top is ours.</h2>
+        <p>ACES makes geometry on its own kernel, written in C. It builds on and extends LEAP 71's open-source PicoGK, carrying field-based geometry across a broader range of manufactured components, with deeper engineering behind each one.</p>
         <p>Field-based geometry handles lattices, conformal cooling channels and dense internal detail that only additive manufacturing can make. Exact solids come from Open CASCADE Technology for parts that are machined and toleranced. A GPU-optimised version of the kernel is in development.</p>
         <p class="sub small">PicoGK is open-source software from LEAP 71, used under the Apache 2.0 licence.</p>
       </div>
