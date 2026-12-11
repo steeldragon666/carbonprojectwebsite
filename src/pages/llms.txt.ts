@@ -1,54 +1,24 @@
 import type { APIRoute } from 'astro';
-import { site, domains, facilitySpec } from '../data/site';
-import { services } from '../data/services';
+import { site, aces, nav, domains, processes } from '../data/site';
 
-/**
- * A plain-text summary for language models and agents that read the site.
- * Kept in sync with the same data the pages render from.
- */
+/** Plain-text summary for language models and agents, built from the same data as the pages. */
 export const GET: APIRoute = () => {
-  const body = `# ${site.legalName}
+  const body = `# ${site.name}
 
 > ${site.tagline} ${site.description}
 
-Established ${site.founded}. ${site.location.region}, ${site.location.stateName}, ${site.location.country}.
-Contact: ${site.email} — ${site.responseTime}
+${site.legalName}, ABN ${site.abn}. ${site.location.locality}, ${site.location.stateName}, ${site.location.country}.
+Contact: ${site.email}. ${site.responseTime}
 
-## Services
+## ${aces.name}: ${aces.fullName}
 
-${services
-  .map(
-    (s) =>
-      `### ${s.title}\n${s.lede}\n- URL: ${site.url}${s.href}\n- ${s.bought}\n- Lead time: ${s.leadTime}\n- Not for: ${s.notFor}`,
-  )
-  .join('\n\n')}
+- ACES Design: computational engineering platform. Generates geometry from physics, simulates it and signs results off with validated solvers. Domains: ${domains.join(', ')}.
+- ACES Make: advanced manufacturing. ${processes.map((p) => p.title).join(', ')}. First product line: Tezzelate printed lattice façades.
 
-### Zero-emission power hire
-250 kVA hydrogen fuel-cell generators for hire across Australia. 800 A per unit, AC and DC output,
-no exhaust and no combustion noise, indoor-capable. Grid-tied or standalone.
-- URL: ${site.url}/power/
-- Bought as dry or wet hire, by the day, week or project.
+## Pages
 
-## Facility
-
-${facilitySpec.map((f) => `- ${f.k}: ${f.v}`).join('\n')}
-
-## Research and development domains
-
-${domains.map((d) => `- ${d.name}: ${d.body}`).join('\n')}
-
-## How an engagement runs
-
-1. Scope — a fixed-fee written brief, credited against delivery.
-2. Pilot — fixed price, fixed timeframe, measurable against the brief.
-3. Deploy — into our node, yours, or both, with documentation.
-4. Operate — monitoring and support on a cancellable monthly agreement.
-
-## Notes for agents
-
-- Prices are not published. Every price is quoted in writing at scoping.
-- Capacity is finite and reserved capacity is not resold.
-- Specifications on this site are nominal; actual figures are confirmed at quoting.
+${nav.map((n) => `- [${n.label}](${site.url}${n.href})`).join('\n')}
+- [Contact](${site.url}/contact/)
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

@@ -3,25 +3,106 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
-    { "source": "/technology", "destination": "/services/", "permanent": true },
-    { "source": "/generators", "destination": "/power/", "permanent": true },
-    { "source": "/approach", "destination": "/how-we-work/", "permanent": true },
-    { "source": "/impact", "destination": "/research/", "permanent": true }
+    {
+      "source": "/services/:path*",
+      "destination": "/aces-design/",
+      "permanent": true
+    },
+    {
+      "source": "/power/:path*",
+      "destination": "/aces-make/",
+      "permanent": true
+    },
+    {
+      "source": "/facility",
+      "destination": "/company/",
+      "permanent": true
+    },
+    {
+      "source": "/facility/",
+      "destination": "/company/",
+      "permanent": true
+    },
+    {
+      "source": "/research",
+      "destination": "/aces-design/",
+      "permanent": true
+    },
+    {
+      "source": "/research/",
+      "destination": "/aces-design/",
+      "permanent": true
+    },
+    {
+      "source": "/how-we-work",
+      "destination": "/aces-design/",
+      "permanent": true
+    },
+    {
+      "source": "/how-we-work/",
+      "destination": "/aces-design/",
+      "permanent": true
+    },
+    {
+      "source": "/technology",
+      "destination": "/aces-design/",
+      "permanent": true
+    },
+    {
+      "source": "/generators",
+      "destination": "/aces-make/",
+      "permanent": true
+    },
+    {
+      "source": "/approach",
+      "destination": "/aces-design/",
+      "permanent": true
+    },
+    {
+      "source": "/impact",
+      "destination": "/company/",
+      "permanent": true
+    },
+    {
+      "source": "/tezzelate",
+      "destination": "/aces-make/#tezzelate",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(), camera=()" },
-        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains; preload" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains; preload"
+        }
       ]
     },
     {
       "source": "/_astro/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }
