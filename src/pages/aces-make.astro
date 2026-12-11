@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import LatticeArt from '../components/LatticeArt.astro';
+import { processes } from '../data/site';
+---
+<Base title="ACES Make" description="ACES Make turns signed ACES designs into parts without tooling: metal and ceramic 3D printing, large-format additive and automated fibre placement. First product line: Tezzelate lattice façades.">
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <img class="prod" src="/brand/aces-make-horizontal.svg" alt="ACES Make" width="280" height="40" />
+        <h1>The design is the factory.</h1>
+        <p class="lede">ACES Make turns signed designs into parts without tooling, moulds or minimum orders. The file the solvers approved is the file that gets built.</p>
+        <p class="sub">We are building ACES Make now, process by process, so that a brief ends as a part in hand.</p>
+        <div class="ctas"><a class="btn btn--p" href="/contact/">Talk about a part</a><a class="btn" href="/investors/">Invest in ACES Make</a></div>
+      </div>
+      <figure class="fig" style="aspect-ratio:3/2"><img src="/img/g-testbench.jpg" alt="Render of a printed rocket engine on a test stand" width="1600" height="1067" /><figcaption>ACES render: engine on test stand</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band panel">
+    <div class="wrap">
+      <p class="lbl">Processes</p>
+      <h2>Built for what physics asks for.</h2>
+      <div class="proc">{processes.map((p) => (<div><h3>{p.title}</h3><p>{p.body}</p></div>))}</div>
+    </div>
+  </section>
+
+  <section class="band" id="tezzelate">
+    <div class="wrap tz">
+      <div class="tz__txt">
+        <span class="tag">First product line</span>
+        <h2>Tezzelate</h2>
+        <p class="lede">Printed lattice structures for façades and walls.</p>
+        <p class="sub">Lightweight lattices computed by ACES and printed by robot, then filled and finished like any wall: render, concrete, tiles or panels. Façades, feature walls and freestanding structures for buildings, parks and events, with short lead times and no moulds.</p>
+        <div class="ctas"><a class="btn" href="/contact/">Talk to us about Tezzelate</a></div>
+      </div>
+      <div class="tz__art"><LatticeArt /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .prod { height: 34px; width: auto; margin-block-end: 1.1rem; }
+  .proc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; margin-block-start: 1.8rem; }
+  .proc > div { border-top: 2px solid var(--bone); padding-top: 14px; } .proc p { font-size: 0.95rem; color: #B9BBC1; }
+  .tz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid #3A3C44; border-radius: 4px; overflow: hidden; padding: 0; max-width: calc(1240px - 2 * var(--gutter)); }
+  .tz__txt { padding: clamp(22px, 3vw, 44px); } .tz__art { background: var(--bone); display: grid; place-items: center; min-height: 280px; padding: 20px; }
+  @media (max-width: 760px) { .tz { grid-template-columns: minmax(0, 1fr); } }
+</style>

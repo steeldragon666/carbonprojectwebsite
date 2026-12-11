@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Investors" description="Carbon Project is raising capital to build ACES Make, matched by government grants. The ACES Design platform is already running.">
+  <section class="band light">
+    <div class="wrap">
+      <p class="lbl">Investors</p>
+      <h1>Invest in ACES Make.</h1>
+      <p class="lede" style="margin-block-start:1.1rem">The software already works. We are raising to build the manufacturing that turns it into product revenue, matched by government grants.</p>
+      <div class="why">
+        <div><h3>The design engine is proven</h3><p>ACES Design is running today, generating and signing off engines, airframes and heat exchangers.</p></div>
+        <div><h3>Revenue starts early</h3><p>Tezzelate lattice façades need simple processes and short lead times, into a large construction market.</p></div>
+        <div><h3>Grant-matched capital</h3><p>Funds raised are paired with grant programs for advanced manufacturing and sovereign capability.</p></div>
+        <div><h3>Sovereign by design</h3><p>Designed, computed and made in Australia, for defence, aerospace, energy and construction.</p></div>
+      </div>
+      <a class="btn btn--p" href="/contact/">Request the investor brief</a>
+      <p class="small sub" style="margin-block-start:1rem">The investor brief, financial detail and technical evidence are shared on request, under a confidentiality agreement.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <p class="lbl">Evidence</p>
+        <h2>See what ACES has already designed.</h2>
+        <p class="lede">The MP-X case study shows a complete jet aircraft designed in ACES from a clean sheet.</p>
+        <div class="ctas"><a class="btn" href="/case-studies/mp-x/">Read the case study</a></div>
+      </div>
+      <figure class="fig" style="aspect-ratio:2/1;background:#9a9a9a"><img src="/img/mpx-structure.jpg" alt="Render of the MP-X with its skin cut away to show structure and systems" loading="lazy" width="1800" height="986" /><figcaption>ACES model: MP-X structure and systems</figcaption></figure>
+    </div>
+  </section>
+</Base>
+<style>
+  .why { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; margin: 2.2rem 0; }
+  .why > div { border-left: 3px solid var(--molten); padding-left: 16px; } .why p { font-size: 0.98rem; color: #3B3E45; margin: 0; }
+</style>

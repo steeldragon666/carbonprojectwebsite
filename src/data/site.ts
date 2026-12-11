@@ -1,252 +1,82 @@
 /**
- * Single source of truth for company facts, navigation and commercial offers.
- * Anything a non-developer might need to change should live here.
- *
- * NOTE ON CLAIMS: every substantive factual claim in this file is listed in
- * CLAIMS-REGISTER.md with its provenance. Do not add a new number here without
- * adding it there — see docs/CLAIMS-REGISTER.md.
+ * Single source of truth for company facts, navigation and offers.
+ * Every factual claim used on the site is listed in docs/CLAIMS-REGISTER.md
+ * with its source. Do not add a number here without adding it there.
  */
 
 export const site = {
-  name: 'Carbon Project Australia',
+  name: 'Carbon Project',
   legalName: 'Carbon Project Australia Pty Ltd',
+  abn: '26 638 618 943',
   shortName: 'Carbon Project',
   url: 'https://carbonproject.ai',
-  tagline: 'Sovereign AI inference, powered on site.',
+  tagline: 'From idea to product in one step.',
   description:
-    'Sovereign AI inference, fine-tuning and robotics, run on hardware we own at a self-powered facility in Victoria. Your data stays on Australian soil.',
-  founded: '2019',
+    'Carbon Project designs and makes advanced hardware. ACES Design computes the part from physics and signs it off with real solvers. ACES Make builds it, in Australia.',
+  founded: '2020',
   email: 'aaron@carbonproject.com.au',
+  phone: '0402 069 985',
   location: {
+    street: '1510 Stumpy Gully Road',
+    locality: 'Moorooduc',
     region: 'Mornington Peninsula',
     state: 'VIC',
     stateName: 'Victoria',
+    postcode: '3933',
     country: 'Australia',
     countryCode: 'AU',
-    note: 'Visits by appointment — about an hour from Melbourne.',
+    note: 'Visits by appointment, about an hour from Melbourne.',
   },
   responseTime: 'We reply within one business day.',
   /** Where the enquiry form posts. Set PUBLIC_FORM_ENDPOINT at build time. */
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT ?? '',
-  /** Drawing-sheet revision block shown in the footer. */
-  revision: 'C',
+} as const;
+
+/** ACES full name in one place, so it can be changed everywhere at once. */
+export const aces = {
+  name: 'ACES',
+  fullName: 'Advanced Computational Engineering Systems',
 } as const;
 
 export const nav = [
-  { label: 'Services', href: '/services/' },
-  { label: 'Power', href: '/power/' },
-  { label: 'Facility', href: '/facility/' },
-  { label: 'Research', href: '/research/' },
-  { label: 'How we work', href: '/how-we-work/' },
+  { label: 'ACES Design', href: '/aces-design/' },
+  { label: 'ACES Make', href: '/aces-make/' },
+  { label: 'Case study', href: '/case-studies/mp-x/' },
+  { label: 'Investors', href: '/investors/' },
+  { label: 'Company', href: '/company/' },
 ] as const;
 
-export const cta = {
-  label: 'Book a scoping call',
-  href: '/contact/',
-} as const;
+export const cta = { label: 'Start a project', href: '/contact/' } as const;
 
-export type Offer = {
-  slug: string;
-  href: string;
-  no: string;
-  title: string;
-  /** One line a buyer can repeat to their own boss. */
-  summary: string;
-  /** How it is bought. Shown in the commercial strip. */
-  bought: string;
-  /** What you get, in deliverable terms. */
-  deliverables: string[];
-  /** What it is not, so nobody buys the wrong thing. */
-  notFor: string;
-  linkLabel: string;
-  leadTime: string;
-};
-
-export const offers: Offer[] = [
-  {
-    slug: 'sovereign-inference',
-    href: '/services/sovereign-inference/',
-    no: '01',
-    title: 'Sovereign inference',
-    summary:
-      'Dedicated, on-shore inference for open-weight models — yours or ours — served from our node in Victoria.',
-    bought: 'Bought as monthly reserved capacity, or per project',
-    deliverables: [
-      'Reserved GPU capacity on hardware nobody else shares',
-      'OpenAI-compatible endpoint over an encrypted link',
-      'Models quantised and tuned to your latency and cost targets',
-      'Monitoring, logs and evaluations you can audit',
-      'Written data-handling terms naming where every byte sits',
-    ],
-    notFor:
-      'Not a reseller of a hyperscaler API. If you want someone else’s cloud with our invoice on it, we are the wrong supplier.',
-    linkLabel: 'Ask about capacity',
-    leadTime: 'Capacity is finite. Current lead time is quoted at scoping.',
-  },
-  {
-    slug: 'fine-tuning',
-    href: '/services/fine-tuning/',
-    no: '02',
-    title: 'Fine-tuning, modification and testing',
-    summary:
-      'We adapt models to your domain and prove they work before they go anywhere near production.',
-    bought: 'Bought as a fixed-scope project',
-    deliverables: [
-      'LoRA and full fine-tunes on licence-checked training data',
-      'Quantisation and architecture changes for your target hardware',
-      'Red-teaming, evaluation suites and regression tests',
-      'Hand-over with weights, data lineage and a test report',
-      'A go / no-go recommendation in writing, including “do not ship”',
-    ],
-    notFor:
-      'Not a data-labelling shop. If the problem is that you have no data, say so at scoping and we will tell you honestly.',
-    linkLabel: 'Scope a fine-tune',
-    leadTime: 'Typically four to twelve weeks, fixed at scoping.',
-  },
-  {
-    slug: 'ai-robotics-consulting',
-    href: '/services/ai-robotics-consulting/',
-    no: '03',
-    title: 'AI and robotics consulting',
-    summary:
-      'Agent architecture, privilege separation and physical automation — from a design review to a working cell.',
-    bought: 'Bought as retained advisory or scoped delivery',
-    deliverables: [
-      'Architecture and threat review of an agent or automation system',
-      'Privilege separation, tool sandboxing and audit design',
-      'Robot cell design, integration and commissioning',
-      'Machine-vision and pick-and-place development',
-      'A build plan your own engineers can execute without us',
-    ],
-    notFor:
-      'Not a staff-augmentation contract. We take responsibility for an outcome, not a seat.',
-    linkLabel: 'Talk to an engineer',
-    leadTime: 'Retainers start monthly. Delivery work is scheduled at scoping.',
-  },
-  {
-    slug: 'facility-upgrade',
-    href: '/services/facility-upgrade/',
-    no: '04',
-    title: 'Facility upgrading and future-proofing',
-    summary:
-      'We audit manufacturing and process sites and stage the works: on-site compute, automation and energy independence.',
-    bought: 'Bought as a site audit, then staged works',
-    deliverables: [
-      'Site audit covering power, network, automation and compute readiness',
-      'Staged works programme with costs and sequencing',
-      'On-site compute and network build',
-      'Energy independence design — generation, storage and backup',
-      'Documentation an auditor or an insurer will accept',
-    ],
-    notFor:
-      'Not a generic ESG report. Every recommendation is something we can build, or tell you who can.',
-    linkLabel: 'Request a site audit',
-    leadTime: 'Audit typically two to four weeks from site access.',
-  },
-];
-
-export type Domain = {
-  name: string;
-  body: string;
-  badge?: string;
-};
-
-export const domains: Domain[] = [
-  {
-    name: 'Environmental',
-    body: 'Autonomous restoration platforms and soil-carbon measurement, built on six years in soil-carbon trading and measurement technology.',
-  },
-  {
-    name: 'Defence',
-    body: 'Hybrid-energy autonomous resupply vehicles and counter-UAS sensing for the Australian environment.',
-    badge: 'Registered defence contractor',
-  },
-  {
-    name: 'Energy',
-    body: 'Hydrogen fuel-cell power, biofuel feedstocks and advanced carbon materials with our partner companies.',
-  },
-  {
-    name: 'Agriculture',
-    body: 'High-yield biomass feedstock systems and robotic cultivation for planting at scale.',
-  },
-  {
-    name: 'E-commerce',
-    body: 'Agentic storefront operations, sovereign content generation and margin modelling, tested on brands we run ourselves.',
-  },
-];
-
-export const facilitySpec = [
-  {
-    k: 'Compute',
-    v: 'Dedicated GPU infrastructure for training and inference, with edge hardware for inference in the field.',
-  },
-  {
-    k: 'Power',
-    v: 'On-site renewable generation, energy storage and zero-emission backup for uninterrupted operation.',
-  },
-  {
-    k: 'Robotics',
-    v: 'Collaborative robotics and machine vision for machining, shaping and handling.',
-  },
-  {
-    k: 'Fabrication',
-    v: 'Additive and conventional fabrication, from prototype through to production.',
-  },
-  {
-    k: 'Network',
-    v: 'Private, hardened network with encrypted client links and controlled egress.',
-  },
-  {
-    k: 'Site',
-    v: 'A dedicated research and fabrication facility on the Mornington Peninsula, about an hour from Melbourne.',
-  },
+export const domains = [
+  'Propulsion',
+  'Heat exchange',
+  'Airframes and UAVs',
+  'Electronics and RF',
+  'Energy systems',
+  'Defence hardware',
 ] as const;
 
-export const engagementSteps = [
-  {
-    n: '1',
-    title: 'Scope',
-    body: 'A short call and a written brief that says what we will do and what it costs. Fixed fee, credited against delivery if you proceed.',
-  },
-  {
-    n: '2',
-    title: 'Pilot',
-    body: 'Fixed price, fixed timeframe, and a result you can measure against the brief. You see a number before you commit to anything ongoing.',
-  },
-  {
-    n: '3',
-    title: 'Deploy',
-    body: 'Into our node, into yours, or both — with the documentation to run it and the training to run it without us.',
-  },
-  {
-    n: '4',
-    title: 'Operate',
-    body: 'Monitoring, retraining and support on a monthly agreement. Cancellable. Optional.',
-  },
+export const designSteps = [
+  { title: 'Generate', body: 'Geometry grown from loads, heat and flow: lattices, conformal channels and integrated features.' },
+  { title: 'Simulate', body: 'Multiphysics across structures, thermal, fluids and electronics, run on our own sovereign compute.' },
+  { title: 'Sign off', body: 'Every requirement, run and margin recorded in an evidence ledger, ready for review and certification.' },
+  { title: 'Ready to make', body: 'Designed for its manufacturing process from the first iteration, so there is no second redesign for production.' },
 ] as const;
 
-export const pillars = [
-  {
-    title: 'Owned and operated',
-    body: 'Every system on this sheet is owned and operated by Carbon Project Australia, on our own site in Victoria. No sub-let racks, no third-party control plane.',
-  },
-  {
-    title: 'Sovereign by design',
-    body: 'Requests arrive over an encrypted link and are answered on infrastructure we own, on Australian soil, under Australian law.',
-  },
-  {
-    title: 'Self-powered',
-    body: 'On-site renewable generation, storage and zero-emission backup keep our compute running, whatever the grid is doing.',
-  },
+export const processes = [
+  { title: 'Metal 3D printing', body: 'Engine components, heat exchangers and flight hardware with internal channels.' },
+  { title: 'Ceramic 3D printing', body: 'High-temperature, wear and electrical parts beyond the reach of metals.' },
+  { title: 'Large-format additive', body: 'Big structures, moulds and architectural elements printed in one piece.' },
+  { title: 'Automated fibre placement', body: 'Carbon fibre airframes, pressure vessels and panels laid by robot.' },
+  { title: 'Robotic cells', body: 'Machining, welding and assembly on the same digital thread.' },
 ] as const;
 
-/** Enquiry-form subject options. Keep aligned with offers + power. */
 export const enquiryTopics = [
-  'Sovereign inference capacity',
-  'Fine-tuning or model testing',
-  'AI and robotics consulting',
-  'Facility audit and upgrade',
-  'Zero-emission power hire',
-  'Research or partnership',
+  'ACES Design: an engineering project',
+  'ACES Design: platform access',
+  'ACES Make: manufactured parts',
+  'Tezzelate: lattice façades',
+  'Investing in ACES Make',
   'Something else',
 ] as const;

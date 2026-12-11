@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Company" description="Carbon Project is an Australian engineering company that designs with computation and builds with additive manufacturing, from the Mornington Peninsula, Victoria.">
+  <section class="band">
+    <div class="wrap">
+      <p class="lbl">Company</p>
+      <h1>Carbon Project</h1>
+      <p class="lede" style="margin-block-start:1.1rem">An Australian engineering company that designs with computation and builds with additive manufacturing. We work from our own research and fabrication site on Victoria's Mornington Peninsula.</p>
+      <div class="facts">
+        <div><h3>Where</h3><p class="sub">{site.location.locality}, {site.location.region}, {site.location.stateName}. {site.location.note}</p></div>
+        <div><h3>Who we work with</h3><p class="sub">Defence, aerospace, energy, manufacturing and construction.</p></div>
+        <div><h3>How we engage</h3><p class="sub">Engineering projects end to end, ACES platform access, and manufactured parts.</p></div>
+        <div><h3>Entity</h3><p class="sub">{site.legalName}<br />ABN {site.abn}</p></div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px; margin-block-start: 2rem; }
+  .facts > div { border-top: 1px solid #3A3C44; padding-top: 12px; }
+</style>

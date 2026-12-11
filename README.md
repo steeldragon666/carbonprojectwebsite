@@ -1,8 +1,11 @@
 # carbonproject.ai
 
-Static site for **Carbon Project Australia** — sovereign AI inference, robotics,
-and zero-emission power, run from a self-powered facility on the Mornington
-Peninsula, Victoria.
+The Carbon Project website: ACES Design, ACES Make (with Tezzelate), an MP-X case study, investors and contact. Astro, fully static.
+
+- `src/data/site.ts` holds company facts, navigation and the ACES full name.
+- `public/brand` holds the Lattice logos; `public/fonts` the self-hosted fonts.
+- `docs/CLAIMS-REGISTER.md` lists every factual claim and its source.
+
 
 Built with [Astro](https://astro.build). Every page is pre-rendered HTML with no
 client-side framework, so a crawler, a screen reader and a slow connection all
@@ -26,7 +29,6 @@ npm run dev        # http://localhost:4321
 | `npm run check` | Astro + TypeScript diagnostics |
 | `npm run verify` | Serves `dist/` and audits every page (see below) |
 | `npm run build:verify` | Build, then verify |
-| `npm run assets` | Regenerate favicons and Open Graph cards |
 
 `npm run verify` is the safety net. It walks every built route and fails the
 build on: a page whose server HTML has no `<h1>`, a missing or over-long title
@@ -36,7 +38,6 @@ a dead internal link, horizontal overflow at 360 px or 1280 px, a `robots.txt`
 or `sitemap` served as HTML, or an unknown URL answering `200`. Every one of
 those was a real defect on the previous site.
 
-`npm run assets` needs a local Chromium (Playwright). The generated files in
 `public/` are committed, so CI and hosting never need a browser to build.
 
 ---
@@ -98,8 +99,8 @@ src/
   pages/        one file per route; services/[slug].astro is generated
   styles/       global.css — design tokens and shared primitives
 functions/api/  optional Cloudflare Pages form handler
-scripts/        icons.mjs, og.mjs, verify.mjs
-docs/           AUDIT.md, CLAIMS-REGISTER.md
+scripts/        verify.mjs
+docs/           CLAIMS-REGISTER.md
 ```
 
 ## Design system
