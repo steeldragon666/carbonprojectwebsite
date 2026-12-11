@@ -41,6 +41,7 @@ export const aces = {
 export const nav = [
   { label: 'ACES Design', href: '/aces-design/' },
   { label: 'ACES Make', href: '/aces-make/' },
+  { label: 'Technology', href: '/technology/' },
   { label: 'Case study', href: '/case-studies/mp-x/' },
   { label: 'Investors', href: '/investors/' },
   { label: 'Company', href: '/company/' },

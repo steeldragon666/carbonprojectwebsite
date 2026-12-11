@@ -18,3 +18,12 @@ Every factual claim on the site, where it came from, and whether it is confirmed
 | MP-X unmanned variant first, possible single-seat private jet later | MP-X | Aaron, 11 Dec 2026 | Confirmed |
 | MP-X cleared for publication | MP-X | Aaron, 11 Dec 2026 | Confirmed |
 | Tezzelate as first ACES Make product line | ACES Make, Home | Aaron, 11 Dec 2026 | Confirmed |
+
+## /technology/ (added 11 Dec 2026)
+- Geometry kernel: ACES's own kernel, written in C, began from LEAP 71's open-source PicoGK and extends it to a broader range of manufactured components. Source: Aaron, 11 Dec 2026. GPU-optimised version stated as in development, not shipped.
+- PicoGK credited as Apache-2.0 open source from LEAP 71. Word "proprietary" not used for the kernel.
+- OCCT for exact solids: ACES white paper, Nov 2026.
+- Gyroid cells characterised in validated flow simulation: white paper, Nov 2026 (rig CFD). No figures published.
+- Gallery uses MP-X renders only (cleared by Aaron). Rocket engine renders not added.
+- No partner names in the progress log; none confirmed.
+- ACES described as a computational engineering model, not a language model: deterministic (same brief, same part), physics solvers sign off, maths not words. Source: Aaron, 11 Dec 2026. No competitor model (e.g. Noyron) or AI vendor named. Kernel wording matches the deck: "Built on open source. The engineering on top is ours." No implied LEAP 71 endorsement.
