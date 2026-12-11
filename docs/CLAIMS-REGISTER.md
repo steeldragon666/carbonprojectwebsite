@@ -7,12 +7,14 @@ Every factual claim on the site, where it came from, and whether it is confirmed
 | Carbon Project Australia Pty Ltd, ABN 26 638 618 943 | Footer, Company, schema | FY25 R&D registration information form; ASCA pitch submission | Confirmed |
 | Registered office 1510 Stumpy Gully Road, Moorooduc VIC 3933 | Footer, schema | ASCA pitch submission | Confirmed |
 | Registered with ASIC 2020 | schema foundingDate | FY25 R&D registration information form (21/01/2020) | Confirmed |
-| ACES full name "Advanced Computational Engineering Systems" | Hero, footer | Aaron, 11 Dec 2026 (white paper says "System") | Owner to confirm |
+| ACES full name "Advanced Computational Engineering Systems" | Hero, footer | Aaron, 11 Dec 2026 | Confirmed |
 | Fast models rank, validated solvers sign at full double precision; evidence ledger | ACES Design, MP-X | ACES white paper, Nov 2026, sections 8 and 9 | Confirmed |
 | Graded gyroid lattices, level-set material removal, branching manifolds | MP-X | ACES white paper, section 8 | Confirmed as ACES method; MP-X-specific use to confirm |
 | MP-X designed from a clean sheet by one operator in 28 days | MP-X, Home | ACES pitch deck plan, 3 Dec 2026 | Owner statement; rig record to attach |
 | MP-X scope: airframe, 19–20 kN class engine, FADEC, wiring, auxiliaries | MP-X | ACES pitch deck plan, 3 Dec 2026 | Owner statement |
 | MP-X US$5M unit-cost target | MP-X | ACES pitch deck plan, 3 Dec 2026 | Owner statement |
 | MP-X linked to large-format printed moulds, AFP layups, printed engine cases | MP-X | ACES pitch deck plan, 3 Dec 2026 | Owner statement |
-| MP-X not built or flown | MP-X | Inferred from "digital-twin demonstration" | Owner to confirm |
+| MP-X not built or flown; evolving design; conceived weeks before publication | MP-X | Aaron, 11 Dec 2026 | Confirmed |
+| MP-X unmanned variant first, possible single-seat private jet later | MP-X | Aaron, 11 Dec 2026 | Confirmed |
+| MP-X cleared for publication | MP-X | Aaron, 11 Dec 2026 | Confirmed |
 | Tezzelate as first ACES Make product line | ACES Make, Home | Aaron, 11 Dec 2026 | Confirmed |
