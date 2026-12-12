@@ -1,0 +1,15 @@
+---
+/** Muted, looping product video with a poster. Paused for people who ask for reduced motion. */
+interface Props { name: string; label: string; class?: string; priority?: boolean }
+const { name, label, class: cls = '', priority = false } = Astro.props;
+---
+<video class={`loopvid ${cls}`} autoplay muted loop playsinline preload={priority ? 'auto' : 'metadata'} poster={`/video/${name}.jpg`} aria-label={label} width="1920" height="1080">
+  <source src={`/video/${name}.webm`} type="video/webm" />
+  <source src={`/video/${name}.mp4`} type="video/mp4" />
+</video>
+<script>
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('video.loopvid').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+  }
+</script>
+<style>.loopvid { display: block; width: 100%; height: 100%; object-fit: cover; }</style>
