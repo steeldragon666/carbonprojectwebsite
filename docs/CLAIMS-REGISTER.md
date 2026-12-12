@@ -27,3 +27,4 @@ Every factual claim on the site, where it came from, and whether it is confirmed
 - Gallery uses MP-X renders only (cleared by Aaron). Rocket engine renders not added.
 - No partner names in the progress log; none confirmed.
 - ACES described as a computational engineering model, not a language model: deterministic (same brief, same part), physics solvers sign off, maths not words. Source: Aaron, 11 Dec 2026. No competitor model (e.g. Noyron) or AI vendor named. Kernel wording matches the deck: "Built on open source. The engineering on top is ours." No implied LEAP 71 endorsement.
+- Kernel screening rate 2.7 to 62 million candidate designs per minute on a single core, against a 100,000 target; proprietary design equations are differentiable. Source: Aaron, 12 Dec 2026 (his own benchmark, not independently checked). Shown as a range with its basis, matching the deck.
