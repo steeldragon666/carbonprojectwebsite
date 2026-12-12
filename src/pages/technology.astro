@@ -14,6 +14,7 @@ const log = [
   { when: 'Dec 2026', what: 'Carbon Project relaunches with ACES Design and ACES Make.' },
   { when: 'Dec 2026', what: 'MP-X airframe and engine taken through design and simulation as an ACES design study.', href: '/case-studies/mp-x/' },
   { when: 'Nov 2026', what: 'Gyroid heat-exchange cells characterised in validated flow simulation for lattice-cooled parts.' },
+  { when: 'Dec 2026', what: 'New ACES geometry kernel screens up to 62 million candidate designs a minute on one core.' },
   { when: 'In development', what: 'A GPU-optimised version of the ACES geometry kernel.' },
 ];
 ---
@@ -52,6 +53,8 @@ const log = [
         <h2>Built on open source. The engineering on top is ours.</h2>
         <p>ACES makes geometry on its own kernel, written in C. It builds on and extends LEAP 71's open-source PicoGK, carrying field-based geometry across a broader range of manufactured components, with deeper engineering behind each one.</p>
         <p>Field-based geometry handles lattices, conformal cooling channels and dense internal detail that only additive manufacturing can make. Exact solids come from Open CASCADE Technology for parts that are machined and toleranced. A GPU-optimised version of the kernel is in development.</p>
+        <p>Speed is what lets ACES search so widely. In our own benchmarks, the kernel screens between 2.7 and 62 million candidate designs a minute on a single processor core, against a design target of 100,000. Our proprietary design equations are differentiable, so optimisation can follow the gradient straight towards a better part instead of guessing.</p>
+        <p class="stat"><span class="num">2.7–62M</span><span class="cap">candidate designs screened per minute, single core</span></p>
         <p class="sub small">PicoGK is open-source software from LEAP 71, used under the Apache 2.0 licence.</p>
       </div>
       <div class="art"><LatticeArt /></div>
@@ -93,4 +96,7 @@ const log = [
   .log li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; border-top: 1px solid var(--fibre); padding-top: .8rem; }
   .log p { margin: 0; }
   .when { font-family: var(--mono); font-size: .85rem; }
+  .stat { display: grid; gap: .2rem; margin-block: 1.2rem 0; }
+  .stat .num { font-family: var(--display); font-size: clamp(2rem, 5vw, 3rem); color: var(--molten); line-height: 1; }
+  .stat .cap { font-family: var(--mono); font-size: .85rem; }
 </style>
