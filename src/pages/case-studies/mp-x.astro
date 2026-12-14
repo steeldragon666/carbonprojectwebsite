@@ -53,6 +53,13 @@ const route = [
       <h2>How the solvers route.</h2>
       <p class="lede">Every part of MP-X went through the same path. Fast models do the searching; only real solvers are allowed to sign a result.</p>
       <ol class="route">{route.map((r, i) => (<li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{r.t}</h3><p>{r.d}</p></li>))}</ol>
+      <figure class="fig flowfig" style="aspect-ratio:16/9">
+        <video controls muted playsinline preload="metadata" poster="/video/mp-x-flow-m098.jpg" width="1920" height="1080" aria-label="Flow simulation video of MP-X at Mach 0.98, showing the Mach number field and the regions above Mach 1.25">
+          <source src="/video/mp-x-flow-m098.webm" type="video/webm" />
+          <source src="/video/mp-x-flow-m098.mp4" type="video/mp4" />
+        </video>
+      </figure>
+      <p class="sub small">Flow simulation of MP-X at Mach 0.98 and 11,000 m, solved in 3-D with the SU2 solver as part of the design study.</p>
     </div>
   </section>
 
@@ -91,4 +98,6 @@ const route = [
   .route li { border-top: 2px solid var(--molten); padding-top: 12px; }
   .route .n { font: 500 0.8rem var(--mono); color: var(--alloy); display: block; margin-bottom: 6px; }
   .route p { font-size: 0.95rem; color: #B9BBC1; margin: 0; }
+  .flowfig { margin-block-start: 2.5rem; }
+  .flowfig video { display: block; width: 100%; height: 100%; object-fit: cover; }
 </style>
