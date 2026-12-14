@@ -30,3 +30,4 @@ Every factual claim on the site, where it came from, and whether it is confirmed
 
 ## Engine videos (added 12 Dec 2026)
 - D2 aerospike turntable (home hero), D2 aerospike sectioned (Technology), TJ8 turbojet quarter-section orbit (home, ACES Design). Source: Aaron's ACES project, website-hero/videos, generated 11 Dec 2026; captions from its captions.json. Aaron sent them for the website on 11 Dec, taken as clearance for rocket engine visuals.
+- MP-X flow video (M 0.98, 11,000 m ISA, SU2 3-D Euler; figures burned into the video) on /case-studies/mp-x/. Source: Aaron's ACES project, mpx-sf/cfd-video, 11 Dec 2026. Aaron said to add it on 14 Dec 2026.
