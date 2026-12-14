@@ -10,6 +10,15 @@ const layers = [
   { name: 'ACES geometry kernel', body: 'Our own field-based kernel, written in C, for lattices, channels and dense internal detail.', core: true },
 ];
 
+const classes = [
+  { code: 'ACESGK-M', name: 'Manifolds and fluid networks' },
+  { code: 'ACESGK-H', name: 'Heat exchangers' },
+  { code: 'ACESGK-T', name: 'Centrifugal and axial impellers' },
+  { code: 'ACESGK-S', name: 'Electric-motor stators and cooling jackets' },
+  { code: 'ACESGK-K', name: 'Structural brackets and rib nets' },
+  { code: 'ACESGK-R', name: 'Aerospikes and regeneratively cooled walls' },
+];
+
 const log = [
   { when: 'Dec 2026', what: 'Carbon Project relaunches with ACES Design and ACES Make.' },
   { when: 'Dec 2026', what: 'MP-X airframe and engine taken through design and simulation as an ACES design study.', href: '/case-studies/mp-x/' },
@@ -77,6 +86,15 @@ const log = [
 
   <section class="band">
     <div class="wrap">
+      <p class="lbl">Machine classes</p>
+      <h2>Six classes of machine. Twelve proprietary formulas.</h2>
+      <p class="lede">Each class of machine has its own design formulas in the ACES kernel, written by us. Almost every step solves in closed form, so a design comes straight from the equations rather than from trial and error.</p>
+      <ul class="mclass">{classes.map((c) => (<li><span class="code">{c.code}</span><span>{c.name}</span></li>))}</ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
       <p class="lbl">Gallery</p>
       <h2>Made in ACES.</h2>
       <div class="gal">
@@ -112,4 +130,7 @@ const log = [
   .when { font-family: var(--mono); font-size: .85rem; }
   .vidfig :global(.loopvid) { object-position: 72% 50%; }
   .light-fig { background: var(--bone); }
+  .mclass { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .mclass li { display: grid; gap: .2rem; border: 1px solid var(--fibre); padding: .9rem 1.1rem; }
+  .mclass .code { font-family: var(--mono); font-size: .85rem; color: var(--molten); }
 </style>
