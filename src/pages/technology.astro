@@ -6,7 +6,7 @@ const layers = [
   { name: 'Projects', body: 'Parts, assemblies and whole machines, delivered with their evidence.' },
   { name: 'Domain agents', body: 'Specialist agents for propulsion, heat exchange, structures, airframes and electronics.' },
   { name: 'Validated solvers', body: 'Structures, heat, flow and electronics, run at full precision to sign off every result.' },
-  { name: 'ACES computational engineering model', body: 'Engineering knowledge written as algorithms. It turns a brief into a plan, then computes the geometry from the physics.' },
+  { name: 'ACES Large Physics Model', body: 'Neural operators and physics-informed algorithms, trained on data from hundreds of solvers. It predicts multiphysics behaviour fast and turns a brief into geometry.' },
   { name: 'ACES geometry kernel', body: 'Our own field-based kernel, written in C, for lattices, channels and dense internal detail.', core: true },
 ];
 
@@ -18,7 +18,7 @@ const log = [
   { when: 'In development', what: 'A GPU-optimised version of the ACES geometry kernel.' },
 ];
 ---
-<Base title="Technology" description="ACES is a computational engineering model. It computes parts from physics with its own geometry kernel and validated solvers: the same brief, the same result.">
+<Base title="Technology" description="ACES runs on our Large Physics Model and our own geometry kernel, predicting multiphysics in seconds, with validated solvers signing off every design.">
   <section class="band">
     <div class="wrap split">
       <div>
@@ -32,11 +32,25 @@ const log = [
     </div>
   </section>
 
+  <section class="band light">
+    <div class="wrap">
+      <p class="lbl">The Large Physics Model</p>
+      <h2>Simulation at the speed of inference.</h2>
+      <p class="lede">Conventional simulation means weeks of meshing and computing, spread across separate tools, and it often ignores how the part will be made. ACES runs on our Large Physics Model, which predicts multiphysics behaviour orders of magnitude faster than conventional solvers, so engineers can explore far more of the design space.</p>
+      <div class="caps">
+        <div><span class="dot"></span><h3>Hundreds of solvers, one model</h3><p>Trained on data from hundreds of orchestrated open-source solvers across flow, structures, electromagnetics and heat, with no third-party licence in the way.</p></div>
+        <div><span class="dot"></span><h3>Physics built in</h3><p>Our own algorithms enforce conservation laws, boundary conditions and coupling between scales inside the model, so its predictions respect the physics.</p></div>
+        <div><span class="dot"></span><h3>Made to be made</h3><p>Process physics sits inside the generative loop, so every design is shaped by the process that will build it.</p></div>
+      </div>
+      <p class="sub">The model narrows the field in seconds. Validated solvers, run at full precision, still sign off the design that goes to manufacture.</p>
+    </div>
+  </section>
+
   <section class="band panel">
     <div class="wrap">
       <p class="lbl">Not a language model</p>
       <h2>Engineering is written in maths, not words.</h2>
-      <p class="lede">A language model predicts what an answer should sound like, so it can read well and still be wrong. ACES solves the physics. Every shape follows from equations, and every result is checked by physics solvers rather than judged on how plausible it reads.</p>
+      <p class="lede">A language model predicts what an answer should sound like, so it can read well and still be wrong. ACES models the physics itself. Every shape follows from equations, and every result is checked by physics solvers rather than judged on how plausible it reads.</p>
       <div class="caps">
         <div><span class="dot"></span><h3>Deterministic</h3><p>The same brief gives the same part, every time. Nothing is sampled or guessed.</p></div>
         <div><span class="dot"></span><h3>Grounded in physics</h3><p>Geometry comes from the governing equations, and validated solvers sign off each result.</p></div>

@@ -53,6 +53,7 @@ export const domains = [
   'Propulsion',
   'Heat exchange',
   'Airframes and UAVs',
+  'Electric motors',
   'Electronics and RF',
   'Energy systems',
   'Defence hardware',
@@ -66,10 +67,10 @@ export const designSteps = [
 ] as const;
 
 export const processes = [
-  { title: 'Metal 3D printing', body: 'Engine components, heat exchangers and flight hardware with internal channels.' },
-  { title: 'Ceramic 3D printing', body: 'High-temperature, wear and electrical parts beyond the reach of metals.' },
-  { title: 'Large-format additive', body: 'Big structures, moulds and architectural elements printed in one piece.' },
-  { title: 'Automated fibre placement', body: 'Carbon fibre airframes, pressure vessels and panels laid by robot.' },
+  { title: 'Laser metal printing', body: 'Engine parts, heat exchangers and flight hardware. ACES models melt pools, residual stress and distortion before the build starts.' },
+  { title: 'Ceramic lithography printing', body: 'High-temperature, wear and electrical parts. ACES models curing, green-body shrinkage and sintering distortion.' },
+  { title: 'Robotic large-format extrusion', body: 'Big structures, moulds and façades. ACES models polymer flow, layer bonding and cooling along multi-axis paths.' },
+  { title: 'Automated fibre placement', body: 'Carbon fibre airframes, pressure vessels and panels. ACES plans layup paths and fibre steering, and checks for defects.' },
   { title: 'Robotic cells', body: 'Machining, welding and assembly on the same digital thread.' },
 ] as const;
 
